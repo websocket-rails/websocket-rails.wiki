@@ -1,4 +1,3 @@
-
 Getting started is quick and painless.
 
 1. Add the `websocket-rails` gem to your Gemfile and run the `bundle` command.
@@ -6,6 +5,8 @@ Getting started is quick and painless.
 2. Run the installation generator: `rails g websocket_rails:install`
 
 3. Create a new [WebsocketRails Controller](http://rdoc.info/github/DanKnox/websocket-rails/master/frames/WebsocketRails/BaseController) and direct events to it using the [Event Router](http://rdoc.info/github/DanKnox/websocket-rails/master/frames/WebsocketRails/EventMap).
+
+4. Enable the `config.threadsafe!` setting in your `development.rb` and `production.rb` files.
 
 4. Start the web server: `thin-socketrails start`
 
