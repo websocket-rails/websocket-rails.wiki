@@ -53,5 +53,4 @@ dispatcher.bind('comments.new', addCommentToDom);
 ````
 
 ### Channels
-More information on working with channels is available on the Channel Wiki Page.
-
+More information on working with channels is available on the [Channel Wiki Page](https://github.com/DanKnox/websocket-rails/wiki/Working-with-Channels).
