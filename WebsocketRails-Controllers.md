@@ -81,3 +81,7 @@ end
 ````
 
 Observers will be executed in the same order as they are subscribed.
+
+### Standard Rails Controller Helpers
+
+You can use all of the standard Rails controller helper methods such as `url_for`. You can also use controller helper methods provided by gems like Devise. 
