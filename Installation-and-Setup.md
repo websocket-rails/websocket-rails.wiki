@@ -4,7 +4,7 @@ Getting started is quick and painless.
 
 2. Run the installation generator: `rails g websocket_rails:install`
 
-3. Create a new [WebsocketRails Controller](http://rdoc.info/github/DanKnox/websocket-rails/master/frames/WebsocketRails/BaseController) and direct events to it using the [Event Router](http://rdoc.info/github/DanKnox/websocket-rails/master/frames/WebsocketRails/EventMap).
+3. Create a new [WebsocketRails Controller](WebsocketRails Controllers) and direct events to it using the [Event Router](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router).
 
 4. Enable the `config.threadsafe!` setting in your `development.rb` and `production.rb` files.
 
