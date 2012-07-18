@@ -8,7 +8,7 @@ Getting started is quick and painless.
 
 4. Enable the `config.threadsafe!` setting in your `development.rb` and `production.rb` files.
 
-4. Start the web server: `thin-socketrails start`
+4. Start the web server: `thin start`
 
 The generator will create a new event route file located at `config/initializers/events.rb`. You can use this file to direct incoming events to controller actions. More information on using the event router is located in the [Documentation](http://rdoc.info/github/DanKnox/websocket-rails/master/frames/WebsocketRails/EventMap).
 

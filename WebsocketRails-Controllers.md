@@ -30,6 +30,41 @@ dispatcher.bind('event_name', function(data) {
 });
 ````
 
+### Triggering the Success and Failure Callbacks on the Client Event
+
+If the current event was triggered by the client with success and
+failure callbacks attached, you can execute them from your controller
+action using the `trigger_success` and `trigger_failure` methods.
+
+Both methods can take an optional object that will be passed to the
+callback functions on the client.
+
+````ruby
+def awesomeness_approval
+  if message[:awesomeness] > 5
+    trigger_success {:message => 'awesome level is sufficient'}
+  else
+    trigger_failure {:message => 'awesome level is insufficient'}
+  end
+end
+````
+
+Now you can trigger the `awesomeness_approval` event on the
+JavaScript client and easily handle the result.
+
+````javascript
+var success = function(response) {
+  console.log("You are awesome because: "+response.message);
+}
+
+var failure = function(response) {
+  console.log("You are not very awesome because: "+response.message);
+}
+
+var message = { awesomeness: 4 }
+dispatcher.trigger('awesomeness_approval', message, success, failure); 
+````
+
 ### Broadcasting Events to all Clients
 
 You can trigger events on all connected clients at once using the `broadcast_message` method. It takes the same arguments as the `send_message`. If you wish to broadcast to a subset of connected clients, you can use [Channels](https://github.com/DanKnox/websocket-rails/wiki/Working-with-Channels).
