@@ -17,9 +17,9 @@ triggered while your application is in development or test mode.
 Assuming you have already loaded up your dispatcher, you can trigger the
 controller reload with the following line:
 
-````javascript
+```javascript
 dispatcher.trigger('websocket_rails.reload!');
-````
+```
 
 This will reload all of your controller changes without dropping any
 connected clients or resetting any data you have in the `DataStore`.
@@ -32,11 +32,11 @@ development mode that you use to fire the reload! event.
 Hopefully soon we can add a view helper that can take care of this for
 you. Allowing you to do something in your view such as:
 
-````ruby
+```ruby
 <% if rails.env.development? %>
   <%= websocket_reload_button_tag %>
 <% end %>
-````
+```
 
 Or something along those lines.
 
