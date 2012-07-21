@@ -2,7 +2,7 @@ The DataStore object is a private Hash. When you access it in a controller, you 
 
 You can access the DataStore object by using the data_store controller method.
 
-````ruby
+```ruby
 class ChatController < WebsocketRails::BaseController
   def new_user
     # The instance variable would be overwritten when the next user joins
@@ -13,23 +13,23 @@ class ChatController < WebsocketRails::BaseController
     broadcast_user_list
   end
 end
-````
+```
 
 If you wish to output an Array of the assigned values in the data store for every connected client, you can use the `each_<key>` method, replacing `<key>` with the hash key that you wish to collect.
 
 Given our ongoing chat server example, we could collect all of the current User objects like so: d
 
-````ruby
+```ruby
 data_store[:user] = 'User3'
 data_store.each_user
 => ['User1','User2','User3']
-````
+```
 
 A simple method for broadcasting the current user list to all clients would look like this:
 
-````ruby
+```ruby
 def broadcast_user_list
   users = data_store.each_user
   broadcast_message :user_list, users
 end
-````
+```
