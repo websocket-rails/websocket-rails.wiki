@@ -3,40 +3,40 @@ The JavaScript client gives you a quick and easy way to handle events in the bro
 
 If you ran the installation generator you should already have the client required in your `app/assets/javascripts/application.js` manifest file. If you prefer, you can require the client manually like so:
 
-````javascript
+```javascript
 //= require websocket_rails/main
-````
+```
 
 ### Connecting to the server
 You connect to the server by creating a new WebSocketRails object and passing it the server address.
 
-````javascript
+```javascript
 var dispatcher = new WebSocketRails('localhost:3000/websocket');
-````
+```
 
 Notice the lack of a protocol prefix on the server URL. Do not add http:// or ws:// to the URL that you pass to the new dispatcher. WebSocketRails will choose the best available transport for you and prepend the correct prefix automatically.
 
 ### The on_open callback
 If you wish to execute a function immediately after the connection is open, you can attach to the `on_open` callback.
 
-````javascript
+```javascript
 dispatcher.on_open = function(data) {
   console.log('Connection has been established: ' + data);
   // You can trigger new server events inside this callback if you wish.
 }
-````
+```
 
 ### Triggering an event on the server
 Events are triggered on the server using the `trigger` method. The trigger method takes the event name to trigger and an object that will be serialized as JSON and sent to the server with the event.
 
-````javascript
+```javascript
 var comment = {
   title: 'This post was awful',
   body: 'really awful',
   post_id: 9
 }
 dispatcher.trigger('comments.create', comment);
-````
+```
 
 The comment object will be decoded from JSON on the server and available as a Hash. You can also pass plain strings and boolean values as well.
 
@@ -46,7 +46,7 @@ This example also demonstrated a namespaced event. You can read more about routi
 The `.trigger` method now takes success and failure callback functions.
 These functions can be triggered by the action processing the event on the server. 
 
-````javascript
+```javascript
 var success = function(response) {
   console.log("Wow it worked: "+response.message);
 }
@@ -58,7 +58,7 @@ var failure = function(response) {
 var object_to_send = { data: 'test' }
 
 dispatcher.trigger('some_event', object_to_send, success, failure); 
-````
+```
 
 Read more about triggering the success and failure callbacks in the
 [WebsocketRails Controllers Wiki](https://github.com/DanKnox/websocket-rails/wiki/WebsocketRails-Controllers). 
@@ -66,12 +66,12 @@ Read more about triggering the success and failure callbacks in the
 ### Binding to an event
 You can bind to events sent by the server using the aptly named `bind` method.
 
-````javascript
+```javascript
 function addCommentToDom(comment) {
   console.log('just received new comment: ' + comment.title);
 }
 dispatcher.bind('comments.new', addCommentToDom);
-````
+```
 
 ### Channels
 More information on working with channels is available on the [Channel Wiki Page](https://github.com/DanKnox/websocket-rails/wiki/Working-with-Channels).
