@@ -4,31 +4,31 @@ There are a few differences between WebSocket controllers and standard Rails con
 
 Do not override the initialize method in your class to set up. Instead, define an `initialize_session` method and perform your set up there. The initialize_session method will be called the first time a controller is subscribed to an event in the event router. Instance variables defined in the initialize_session method will be available throughout the course of the server lifetime.
 
-````ruby
+```ruby
 class ChatController < WebsocketRails::BaseController
   def initialize_session
     # perform application setup here
     @message_count = 0
   end
 end
-````
+```
 
 ### Triggering Events on the Client
 
 You can trigger an event on the client using the `send_message` method. The `send_message` method takes two arguments, the event name to trigger, and an object to send along with the event.
 
-````ruby
+```ruby
 new_message = {:message => 'this is a message'}
 send_message :event_name, new_message
-````
+```
 
 You would handle this event on the client side with the following JavaScript (assuming you already have a dispatcher initialized):
 
-````javascript
+```javascript
 dispatcher.bind('event_name', function(data) {
   console.log(data.message) // would output 'this is a message'
 });
-````
+```
 
 ### Triggering the Success and Failure Callbacks on the Client Event
 
@@ -39,7 +39,7 @@ action using the `trigger_success` and `trigger_failure` methods.
 Both methods can take an optional object that will be passed to the
 callback functions on the client.
 
-````ruby
+```ruby
 def awesomeness_approval
   if message[:awesomeness] > 5
     trigger_success {:message => 'awesome level is sufficient'}
@@ -47,12 +47,12 @@ def awesomeness_approval
     trigger_failure {:message => 'awesome level is insufficient'}
   end
 end
-````
+```
 
 Now you can trigger the `awesomeness_approval` event on the
 JavaScript client and easily handle the result.
 
-````javascript
+```javascript
 var success = function(response) {
   console.log("You are awesome because: "+response.message);
 }
@@ -63,33 +63,33 @@ var failure = function(response) {
 
 var message = { awesomeness: 4 }
 dispatcher.trigger('awesomeness_approval', message, success, failure); 
-````
+```
 
 ### Broadcasting Events to all Clients
 
 You can trigger events on all connected clients at once using the `broadcast_message` method. It takes the same arguments as the `send_message`. If you wish to broadcast to a subset of connected clients, you can use [Channels](https://github.com/DanKnox/websocket-rails/wiki/Working-with-Channels).
 
-````ruby
+```ruby
 new_comment = Comment.latest
 broadcast_message :new_comment, new_comment
-````
+```
 
 ### Triggering Namespaced Events
 
 Namespaced events are triggered from a controller by passing the `:namespace` option to the `send_message` or `broadcast_message` methods.
 
-````ruby
+```ruby
 products = Product.find(:all, :limit => 10)
 send_message :new_list, products, :namespace => 'products'
-````
+```
 
 You would bind to this event on the client with the following JavaScript:
 
-````javascript
+```javascript
 dispatcher.bind('products.new_list', function(products) {
   console.log('we just received ' + products.size + ' new products!');
 });
-````
+```
 
 ### Event Observers
 
@@ -97,23 +97,23 @@ Event observers are similar to the `before_filter` methods in Rails. You can att
 
 The following observer will be called any time the `new_event` event is triggered:
 
-````ruby
+```ruby
 class EventController < WebsocketRails::Base
   observe :new_event do
     puts "new_event was called"
   end
 end
-````
+```
 
 If you want to execute a block before any action in the controller is called regardless of the event, just leave off the event name argument.
 
-````ruby
+```ruby
 class EventController < WebsocketRails::Base
   observe do
     puts "an event handled by this controller was called"
   end
 end
-````
+```
 
 Observers will be executed in the same order as they are subscribed.
 
