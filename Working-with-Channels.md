@@ -7,9 +7,9 @@ You do not need to explicitly create a channel. The channel will be automaticall
 ### Broadcasting to a Channel
 You can broadcast to a channel from anywhere in a Rails application using the following code:
 
-````ruby
+```ruby
 WebsocketRails[:channel_name].trigger(:event_name, object_to_send)
-````
+```
 
 This code can be placed inside of a standard rails controller, a WebsocketRails controller, or even an ActiveRecord model.
 
@@ -17,7 +17,7 @@ This code can be placed inside of a standard rails controller, a WebsocketRails 
 
 Subscribing to a channel on the client side returns a new dispatcher object that will send and receive events on the channel that it is subscribed to. You can work with the new channel dispatcher object exactly like the standard dispatcher.
 
-````javascript
+```javascript
 // connect to server like normal
 var dispatcher = new WebSocketRails('localhost:3000/websocket');
 
@@ -28,16 +28,16 @@ var channel = dispatcher.subscribe('channel_name');
 channel.bind('event_name', function(data) {
   console.log('channel event received: ' + data);
 });
-````
+```
 
 Review the [WebSocketRails client guide](https://github.com/DanKnox/websocket-rails/wiki/Using-the-JavaScript-Client) for more information on working with the dispatcher.
 
 ### Triggering Channel Events from the Client
 If you trigger a channel event on the client, it will be sent out to every other connected client to that channel.
 
-````javascript
+```javascript
 channel.trigger('event_name', object_to_send);
-````
+```
 
 ### Channel Events and the Event Router
 Channel events currently happen outside of the Event Router flow. They are meant for broadcasting events to a group of connected clients simultaneously. If you wish to handle events with actions on the server, trigger the event on the main dispatcher and specify which controller action should handle it using the Event Router.
