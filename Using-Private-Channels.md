@@ -35,7 +35,7 @@ functions on the client channel.
 Here is an example of handling the authorization in your controller using the [CanCan Gem](/ryanb/cancan).
 
 ```ruby
-class AuthorizationController < WebsocketRails::Base
+class AuthorizationController < WebsocketRails::BaseController
   def authorize_channels
     # The channel name will be passed inside the message Hash
     channel = Channel.find_by_name message[:channel]
