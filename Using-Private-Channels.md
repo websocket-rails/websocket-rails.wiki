@@ -19,7 +19,7 @@ Handling the authorization is simple as well. Just subscribe the `websocket_rail
 
 ```ruby
 WebsocketRails::EventMap.describe do
-  namespace :websocket_rails
+  namespace :websocket_rails do
     subscribe :subscribe_private, :to => AuthorizationController, :with_method => :authorize_channels
   end
 end
