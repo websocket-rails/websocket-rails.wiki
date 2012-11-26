@@ -29,10 +29,10 @@ WebsocketRails.setup do |config|
 end
 ```
 
-The javascript dispatcher will need to connect to `your.host:3000/websocket`.
+The javascript dispatcher will need to connect to `your.host:3001/websocket`.
 
 ```javascript
-var dispatcher = new WebSocketRails('localhost:3000/websocket')
+var dispatcher = new WebSocketRails('localhost:3001/websocket')
 ```
 
 ## Starting and Stopping the Standalone Server
