@@ -22,7 +22,9 @@ dispatcher.trigger('websocket_rails.reload!');
 ```
 
 This will reload all of your controller changes without dropping any
-connected clients or resetting any data you have in the `DataStore`.
+connected clients or resetting any data you have in the `DataStore`.  
+However the instance variables used in WebsocketRails controllers will
+be resetted.
 
 ### Reload Controller Button
 
