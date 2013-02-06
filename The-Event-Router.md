@@ -2,10 +2,20 @@ The installation generator will create the `events.rb` file in your `app/config/
 
 ### Subscribe Events to Actions
 
-You subscribe an event to a particular controller action using the `subscribe` method.
+You subscribe an event to a particular controller action using the `subscribe` method. You can specify the target controller in two ways: either using a Hash with keys `:to` and `:with_method` or using a String with syntax `'controller_name#method_name'` where controller name is the controller class name, without the `Controller` suffix and using underscore_case.
 
 ```ruby
 subscribe :event_name, :to => EventController, :with_method => :action_method
+# or the equivalent
+subscribe :event_name, 'event#action_method'
+```
+
+if the target is not a top-level object
+
+```ruby
+subscribe :event_name, :to => MyModule::EventController, :with_method => :action_method
+# or the equivalent
+subscribe :event_name, 'my_module/event#action_method'
 ```
 
 This will route events triggered from the JavaScript client like the following:
