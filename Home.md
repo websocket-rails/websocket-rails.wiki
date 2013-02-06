@@ -8,6 +8,7 @@ Here are a few resources to get you started working with WebsocketRails:
 * [Using Private Channels](https://github.com/DanKnox/websocket-rails/wiki/Using-Private-Channels)
 * [Using the DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore)
 * [Reloading Controllers In Development](https://github.com/DanKnox/websocket-rails/wiki/Reloading-Controllers-In-Development)
+* [Testing WebsocketRails Controllers](https://github.com/DanKnox/websocket-rails/wiki/Testing-WebsocketRails-Controllers)
 * [Multiple Servers and Background Jobs](https://github.com/DanKnox/websocket-rails/wiki/Multiple-Servers-and-Background-Jobs)
 * [Standalone Server Mode](https://github.com/DanKnox/websocket-rails/wiki/Standalone-Server-Mode)
 
