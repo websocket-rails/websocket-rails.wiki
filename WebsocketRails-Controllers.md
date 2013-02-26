@@ -1,3 +1,12 @@
+Similar to standard Rails requests, each event processed by the server
+is handled by a fresh instance of your controller object. Any instance
+variables set in your controller will be wiped out after the action for
+an event finishes processing. This works great in the standard Rails
+request/response cycle. However, it is not always convenient for dealing
+with long running persistent connections such as WebSocket clients.
+
+### Controllers Prior to Version 1.0.0:
+
 There are a few differences between WebSocket controllers and standard Rails controllers. The biggest of which, is that each event will be handled by the same, continually running instance of your controller class. This means that if you set any instance variables in your methods, they will still be available when the next event is processed. On top of that, every single client that is connected will share these same instance variables. This can be an advantage if used properly, but it can also lead to bugs if not expected. We provide our own [DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore) object accessible in a WebsocketRails controller to make it easier to store data isolated from each connected client. This is explained further below.
 
 ### Initializing the Controller
