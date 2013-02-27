@@ -35,12 +35,10 @@ class AccountController < WebsocketRails::BaseController
 end
 
 class ProductController < WebsocketRails::BaseController
-  # We will use an Event Observer to set the initial value
   observe { controller_store[:event_count] ||= 0 }
 
   # Mapped as `products.boring_event` in the Event Router
   def boring_event 
-    # This will be private for each controller
     controller_store[:event_count] += 1
     trigger_success controller_store[:event_count]
   end
@@ -54,22 +52,22 @@ In the interest of brevity, I am going to leave out the JavaScript to
 trigger the events and handle the response.
 
 ```ruby
-# User A Triggering `accounts.important_event`
+# trigger `accounts.important_event`
 => 1
 
-# User A Triggering `products.boring_event`
-=> 1
-
-# User A Triggering `accounts.important_event` again
+# trigger `accounts.important_event`
 => 2
+
+# trigger `products.boring_event`
+=> 1
 ```
 
 As you can see, incrementing the `:event_count` key in the
 controller store for `AccountController` had no effect on the
 `ProductController` event count. 
 
-Now if User B decides to trigger the `accounts.important_event`
-immediately after User A triggered the events above, they would
+Now if another user decides to trigger the `accounts.important_event`
+immediately after the first user triggered the events above, they would
 increment the count from 2 to 3 since the controller store is shared
 amongst all connected users.
 
