@@ -4,14 +4,19 @@ variables set in your controller will be wiped out after the action for
 an event finishes processing. This works great in the standard Rails
 request/response cycle. However, it is not always convenient for dealing
 with long running persistent connections such as WebSocket clients.
-
-### Controllers Prior to Version 1.0.0:
-
-There are a few differences between WebSocket controllers and standard Rails controllers. The biggest of which, is that each event will be handled by the same, continually running instance of your controller class. This means that if you set any instance variables in your methods, they will still be available when the next event is processed. On top of that, every single client that is connected will share these same instance variables. This can be an advantage if used properly, but it can also lead to bugs if not expected. We provide our own [DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore) object accessible in a WebsocketRails controller to make it easier to store data isolated from each connected client. This is explained further below.
+Because of this, we provide our own controller [DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore) 
+object accessible in a WebsocketRails controller to make it easier to
+temporarily store data between events. This is explained further in the
+[DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore)
+Wiki.
 
 ### Initializing the Controller
 
-Do not override the initialize method in your class to set up. Instead, define an `initialize_session` method and perform your set up there. The initialize_session method will be called the first time a controller is subscribed to an event in the event router. Instance variables defined in the initialize_session method will be available throughout the course of the server lifetime.
+Do not override the initialize method in your class to set up. Instead,
+define an `initialize_session` method and perform your set up there. The
+initialize_session method will be called the first time a controller is
+subscribed to an event in the event router. Values added to the
+controller data store from inside the initialize_session method will be available throughout the course of the server lifetime.
 
 ```ruby
 class ChatController < WebsocketRails::BaseController
