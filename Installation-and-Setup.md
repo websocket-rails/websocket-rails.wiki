@@ -10,10 +10,18 @@ Getting started is quick and painless.
 
 4. Start the web server: `thin start`
 
-The generator will create a new event route file located at `config/initializers/events.rb`. You can use this file to direct incoming events to controller actions. More information on using the event router is located in the [Documentation](http://rdoc.info/github/DanKnox/websocket-rails/master/frames/WebsocketRails/EventMap).
+The generator will create a new event route file located at
+`config/initializers/events.rb`. You can use this file to direct
+incoming events to controller actions. More information on using the
+event router is located in the [Event Router Wiki](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router).
 
 The generator will also require the JavaScript client in your `application.js` manifest file. The JavaScript client allows you to bind callback functions to events published from your Rails application and trigger new events back on the server.
 
 ## Non EventMachine Based Web Servers (Phusion Passenger Etc.)
 
 If you are not using an EventMachine based production web server such as Thin, you will need to use the standalone server mode. Refer to the wiki [for more information](https://github.com/DanKnox/websocket-rails/wiki/Standalone-Server-Mode).
+
+### Upgrading From Prior Versions
+
+If you are upgrading from an older version of the gem, check out the
+[Configuration Wiki](https://github.com/DanKnox/websocket-rails/wiki/Configuration) to see the new options available.

@@ -19,8 +19,8 @@ end
 For those of you upgrading from prior versions, the complete list of
 configuration options is located below.
 
-```
-Rails.setup do |config|
+```ruby
+WebsocketRails.setup do |config|
 
   # Uncomment to override the default log level. The log level can be
   # any of the standard Logger log levels. By default it will mirror the
