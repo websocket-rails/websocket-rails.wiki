@@ -1,6 +1,7 @@
 Here are a few resources to get you started working with WebsocketRails:
 
 * [Installation and Setup Guide](https://github.com/DanKnox/websocket-rails/wiki/Installation-and-Setup)
+* [Configuration](https://github.com/DanKnox/websocket-rails/wiki/Configuration)
 * [The Event Router](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router)
 * [WebsocketRails Controllers](https://github.com/DanKnox/websocket-rails/wiki/WebsocketRails-Controllers)
 * [Using the JavaScript Client](https://github.com/DanKnox/websocket-rails/wiki/Using-the-JavaScript-Client)

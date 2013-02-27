@@ -4,8 +4,8 @@ variables set in your controller will be wiped out after the action for
 an event finishes processing. This works great in the standard Rails
 request/response cycle. However, it is not always convenient for dealing
 with long running persistent connections such as WebSocket clients.
-Because of this, we provide our own controller [DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore) 
-object accessible in a WebsocketRails controller to make it easier to
+Because of this, we provide our own Controller [DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore) 
+object, accessible in a WebsocketRails controller, to make it easier to
 temporarily store data between events. This is explained further in the
 [DataStore](https://github.com/DanKnox/websocket-rails/wiki/Using-the-DataStore)
 Wiki.
@@ -22,7 +22,7 @@ controller data store from inside the initialize_session method will be availabl
 class ChatController < WebsocketRails::BaseController
   def initialize_session
     # perform application setup here
-    @message_count = 0
+    controller_store[:message_count] = 0
   end
 end
 ```
