@@ -23,8 +23,10 @@ particular controller.
 
 ```ruby
 class AccountController < WebsocketRails::BaseController
-  # We will use an Event Observer to set the initial value
-  observe { controller_store[:event_count] ||= 0 }
+  # Set the initial event count value to 0
+  def initialize_session
+    controller_store[:event_count] = 0
+  end
 
   # Mapped as `accounts.important_event` in the Event Router
   def important_event
@@ -35,7 +37,10 @@ class AccountController < WebsocketRails::BaseController
 end
 
 class ProductController < WebsocketRails::BaseController
-  observe { controller_store[:event_count] ||= 0 }
+  # Set the initial event count value to 0
+  def initialize_session
+    controller_store[:event_count] = 0
+  end
 
   # Mapped as `products.boring_event` in the Event Router
   def boring_event 
