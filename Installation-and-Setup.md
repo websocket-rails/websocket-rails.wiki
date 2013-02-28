@@ -6,9 +6,13 @@ Getting started is quick and painless.
 
 3. Create a new [WebsocketRails Controller](WebsocketRails Controllers) and direct events to it using the [Event Router](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router).
 
-4. Enable the `config.threadsafe!` setting in your `development.rb` and `production.rb` files.
+4. Remove the Rack::Lock middleware by adding the following line to your `environments/development.rb` file.
 
-4. Start the web server: `thin start`
+```ruby
+config.middleware.delete Rack::Lock
+```
+
+5. Start the web server: `thin start`
 
 The generator will create a new event route file located at
 `config/initializers/events.rb`. You can use this file to direct
