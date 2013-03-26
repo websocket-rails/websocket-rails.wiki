@@ -32,7 +32,7 @@ end
 The javascript dispatcher will need to connect to `your.host:3001/websocket`.
 
 ```javascript
-var dispatcher = new WebSocketRails('localhost:3001/websocket')
+var dispatcher = new WebSocketRails('your.host:3001/websocket')
 ```
 
 ## Starting and Stopping the Standalone Server
