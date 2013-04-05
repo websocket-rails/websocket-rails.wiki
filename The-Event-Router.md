@@ -1,4 +1,4 @@
-The installation generator will create the `events.rb` file in your `app/config/initializers` directory. You can edit this file to begin mapping client side events to controller actions.
+The installation generator will create the `events.rb` file in your `config/initializers` directory. You can edit this file to begin mapping client side events to controller actions.
 
 ### Subscribe Events to Actions
 
