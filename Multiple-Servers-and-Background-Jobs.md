@@ -1,4 +1,6 @@
-WebsocketRails now supports synchronization between multiple server instances and the ability to trigger channel events from within background jobs. In development mode, this feature enables developers to trigger events directly from the Rails console. This is accomplished using Redis to propagate messages out to all active servers. __You will need a Redis server running to use this feature.__
+WebsocketRails supports synchronization between multiple load balanced server instances and the ability to trigger channel events from within background jobs. In development mode, synchronization allows developers to trigger events directly from the Rails console.
+
+The synchronization is accomplished using Redis to propagate messages out to all active servers. __You will need a Redis server running to use this feature.__
 
 ## Enabling Synchronization
 
