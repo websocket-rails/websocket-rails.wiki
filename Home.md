@@ -12,6 +12,6 @@ Here are a few resources to get you started working with WebsocketRails:
 * [Testing WebsocketRails Controllers](https://github.com/DanKnox/websocket-rails/wiki/Testing-WebsocketRails-Controllers)
 * [Multiple Servers and Background Jobs](https://github.com/DanKnox/websocket-rails/wiki/Multiple-Servers-and-Background-Jobs)
 * [Standalone Server Mode](https://github.com/DanKnox/websocket-rails/wiki/Standalone-Server-Mode)
-
+* [Newrelic Tracking](https://github.com/DanKnox/websocket-rails/wiki/Newrelic-Tracking)
 
 If you have questions please post on the issue tracker.
