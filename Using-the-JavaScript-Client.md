@@ -14,6 +14,8 @@ You connect to the server by creating a new WebSocketRails object and passing it
 var dispatcher = new WebSocketRails('localhost:3000/websocket');
 ```
 
+/!\ Be sure the host is the same as your browser if you want to get devise session working !
+
 Notice the lack of a protocol prefix on the server URL. Do not add http:// or ws:// to the URL that you pass to the new dispatcher. WebSocketRails will choose the best available transport for you and prepend the correct prefix automatically.
 
 ### The on_open callback
