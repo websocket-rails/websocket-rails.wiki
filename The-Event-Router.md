@@ -1,4 +1,4 @@
-The installation generator will create the `events.rb` file in your `config/initializers` directory. You can edit this file to begin mapping client side events to controller actions.
+The installation generator will create the `events.rb` file in your `config` directory. You can edit this file to begin mapping client side events to controller actions.
 
 ### Subscribe Events to Actions
 
@@ -65,7 +65,7 @@ subscribe :new_message, to: ChatLogController, with_method: :log_message
 All together, our completed `events.rb` file would look like:
 
 ```ruby
-# app/config/initializers/events.rb
+# app/config/events.rb
 
 WebsocketRails::EventMap.describe do
   # The :client_connected method is fired automatically when a new client connects
