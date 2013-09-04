@@ -4,8 +4,8 @@ work just fine.
 
 If you followed the installation instructions in the Installation and
 Setup Wiki, the installation generator will have generated your
-`events.rb` initializer file which now comes with a configuration block
-located at the top that looks similar to the block below.
+`websocket_rails.rb` initializer file which now comes with a configuration block
+that looks similar to the block below.
 
 ```ruby
 WebsocketRails.setup do |config|
@@ -29,7 +29,7 @@ WebsocketRails.setup do |config|
 
   # Uncomment to change the default log file path.
   # config.log_path = "#{Rails.root}/log/websocket_rails.log"
-  
+
   # Set to true if you wish to log the internal websocket_rails events
   # such as the keepalive `websocket_rails.ping` event.
   # config.log_internal_events = false
@@ -48,5 +48,17 @@ WebsocketRails.setup do |config|
   # Will not be used unless standalone or synchronization mode
   # is enabled.
   # config.redis_options = {:host => 'localhost', :port => '6379'}
+
+  # By default, all subscribers in to a channel will be removed
+  # when that channel is made private. If you don't wish active
+  # subscribers to be removed from a previously public channel
+  # when making it private, set the following to true.
+  # config.keep_subscribers_when_private = false
+
+  # Used as the key for the WebsocketRails.users Hash. This method
+  # will be called on the `current_user` object in your controller
+  # if one exists. If `current_user` does not exist or does not
+  # respond to the identifier, the key will default to `connection.id`
+  # config.user_identifier = :id
 end
 ```
