@@ -15,9 +15,9 @@ config.middleware.delete Rack::Lock
 5. Start the web server: `thin start`
 
 The generator will create a new event route file located at
-`config/initializers/events.rb`. You can use this file to direct
+`config/events.rb`. You can use this file to direct
 incoming events to controller actions. More information on using the
-event router is located in the [Event Router Wiki](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router).
+event router is located in the [Event Router Wiki](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router). An initialization file will be created in `config/initializers/websocket_rails.rb` which can be used to configure WebsocketRails.
 
 The generator will also require the JavaScript client in your `application.js` manifest file. The JavaScript client allows you to bind callback functions to events published from your Rails application and trigger new events back on the server.
 
