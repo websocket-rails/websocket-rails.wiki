@@ -105,31 +105,62 @@ dispatcher.bind('products.new_list', function(products) {
 });
 ```
 
-### Event Observers
+### Event Callbacks
 
-Event observers are similar to the `before_filter` methods in Rails. You can attach a code block to be run when a particular event is triggered within a controller or when any action inside the controller is called.
+Event callbacks are similar to the `before_filter/after_filter/around_filter` (and in Rails 4 `before_action/after_action/around_action`) methods in Rails. You can attach a block of code to be run when a particular event is triggered within a controller or when any action inside the controller is called.
 
-The following observer will be called any time the `new_event` event is triggered:
+The following callback will be called any time the `new_event` event is triggered:
 
 ```ruby
 class EventController < WebsocketRails::Base
-  observe :new_event do
+  before_filter :only => :new_event do
     puts "new_event was called"
+  end
+
+  def new_event
+    # handle event
   end
 end
 ```
 
-If you want to execute a block before any action in the controller is called regardless of the event, just leave off the event name argument.
+If you want to execute a block before any action in the controller is called regardless of the event, just leave off any arguments.
 
 ```ruby
 class EventController < WebsocketRails::Base
-  observe do
+  before_filter do
     puts "an event handled by this controller was called"
   end
 end
 ```
 
-Observers will be executed in the same order as they are subscribed.
+And come more examples:
+
+```ruby
+class EventController < WebsocketRails::Base
+  before_filter :ensure_logged_in!
+  after_filter do
+    puts "perform post-action work"
+  end
+  around_filter :time_request
+
+  def ensure_logged_in!
+    if current_user.nil?
+      current_user = User.new
+    end
+  end
+
+  def time_request
+    start = Time.now
+    yield
+    delta = Time.now - start
+    puts "Action took #{delta.to_f} seconds"
+  end
+end
+```
+
+Callbacks will be executed in the same order as they are subscribed.
+
+Please see Rails documentation of [Filters](http://guides.rubyonrails.org/action_controller_overview.html#filters) for more examples.
 
 ### Standard Rails Controller Helpers
 
