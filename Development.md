@@ -1,4 +1,4 @@
-## Setting Up The Development Environment
+### Setting Up The Development Environment
 
 #### 1. Clone the project.
 
