@@ -66,7 +66,7 @@ describe 'Event Mapping for MyApp' do
   describe 'product.update' do
 
     it 'should be routed correctly' do
-      create_event('product.update', nil).should be_only_routed_to 'product#update_product'
+      create_event('product.update', nil).should be_routed_only_to 'product#update_product'
     end
 
   end
