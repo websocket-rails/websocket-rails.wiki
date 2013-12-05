@@ -38,7 +38,7 @@ Here is an example of handling the authorization in your controller using the [C
 class AuthorizationController < WebsocketRails::BaseController
   def authorize_channels
     # The channel name will be passed inside the message Hash
-    channel = Channel.find_by_name message[:channel]
+    channel = WebsocketRails[message[:channel]]
     if can? :subscribe, channel
       accept_channel current_user
     else
