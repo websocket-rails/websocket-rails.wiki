@@ -42,7 +42,7 @@ class AuthorizationController < WebsocketRails::BaseController
     if can? :subscribe, channel
       accept_channel current_user
     else
-      deny_channel {:message => 'authorization failed!'}
+      deny_channel({:message => 'authorization failed!'})
     end
   end
 end
