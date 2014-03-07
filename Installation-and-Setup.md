@@ -12,7 +12,7 @@ Getting started is quick and painless.
 config.middleware.delete Rack::Lock
 ```
 
-5. Start the web server: `thin start`
+5. Start the web server: `rails server`
 
 The generator will create a new event route file located at
 `config/events.rb`. You can use this file to direct
