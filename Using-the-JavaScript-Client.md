@@ -23,7 +23,7 @@ If you wish to execute a function immediately after the connection is open, you 
 
 ```javascript
 dispatcher.on_open = function(data) {
-  console.log('Connection has been established: ' + data);
+  console.log('Connection has been established: ', data);
   // You can trigger new server events inside this callback if you wish.
 }
 ```
