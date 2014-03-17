@@ -40,7 +40,7 @@ You would handle this event on the client side with the following JavaScript (as
 
 ```javascript
 dispatcher.bind('event_name', function(data) {
-  console.log(data.message) // would output 'this is a message'
+  console.log(data.message); // would output 'this is a message'
 });
 ```
 
