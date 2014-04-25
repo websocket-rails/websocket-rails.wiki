@@ -1,5 +1,3 @@
-### Channel Filters
-
 Channel filters give the ability to intercept, modify, or cancel the broadcasting of events that are sent through channels.
 
 ### How to use it
