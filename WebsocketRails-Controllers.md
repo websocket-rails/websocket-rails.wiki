@@ -112,7 +112,7 @@ Event callbacks are similar to the `before_filter/after_filter/around_filter` (a
 The following callback will be called any time the `new_event` event is triggered:
 
 ```ruby
-class EventController < WebsocketRails::Base
+class EventController < WebsocketRails::BaseController
   before_filter :only => :new_event do
     puts "new_event was called"
   end
@@ -126,7 +126,7 @@ end
 If you want to execute a block before any action in the controller is called regardless of the event, just leave off any arguments.
 
 ```ruby
-class EventController < WebsocketRails::Base
+class EventController < WebsocketRails::BaseController
   before_filter do
     puts "an event handled by this controller was called"
   end
@@ -136,7 +136,7 @@ end
 And come more examples:
 
 ```ruby
-class EventController < WebsocketRails::Base
+class EventController < WebsocketRails::BaseController
   before_filter :ensure_logged_in!
   after_filter do
     puts "perform post-action work"
