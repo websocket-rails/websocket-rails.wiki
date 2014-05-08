@@ -8,9 +8,9 @@ Getting started is quick and painless.
 
 4. Remove the Rack::Lock middleware by adding the following line to your `environments/development.rb` file.
 
-```ruby
-config.middleware.delete Rack::Lock
-```
+  ```ruby
+  config.middleware.delete Rack::Lock
+  ```
 
 5. Start the web server: `rails server`
 
