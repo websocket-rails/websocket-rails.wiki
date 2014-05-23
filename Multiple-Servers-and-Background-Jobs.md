@@ -4,7 +4,7 @@ The synchronization is accomplished using Redis to propagate messages out to all
 
 ## Enabling Synchronization
 
-To utilize synchronization, you will need to enable it in your initializer file. You can place this code at the top of your `events.rb` initializer, or create a separate initializer file if you prefer.
+To utilize synchronization, you will need to enable it in your initializer file. You can find this option in your `config/initializers/websocket_rails.rb` initializer
 
 ```ruby
 WebsocketRails.setup do |config|
