@@ -2,10 +2,10 @@ WebsocketRails can now be started as a standalone server to support non-eventmac
 
 ## Enabling Standalone Server Mode
 
-You can enable the standalone server mode through the configuration option in your `events.rb` initializer file.
+You can enable the standalone server mode through the configuration option in your `websocket_rails.rb` initializer file.
 
 ```ruby
-# At the top of config/initializers/events.rb
+# At the top of config/initializers/websocket_rails.rb
 WebsocketRails.setup do |config|
   config.standalone = true
 end
