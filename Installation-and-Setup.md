@@ -23,7 +23,7 @@ The generator will also require the JavaScript client in your `application.js` m
 
 ## Non EventMachine Based Web Servers (Phusion Passenger Etc.)
 
-If you are not using an EventMachine based production web server such as Thin, you will need to use the standalone server mode. Refer to the wiki [for more information](https://github.com/DanKnox/websocket-rails/wiki/Standalone-Server-Mode).
+If you are using a **non-eventmachine** based production web server such as Phusion Passenger, you will need to use the standalone server mode. Refer to the wiki [for more information](https://github.com/websocket-rails/websocket-rails/wiki/Standalone-Server-Mode).
 
 ### Upgrading From Prior Versions
 
