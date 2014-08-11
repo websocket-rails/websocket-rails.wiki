@@ -75,5 +75,12 @@ function addCommentToDom(comment) {
 dispatcher.bind('comments.new', addCommentToDom);
 ```
 
+### Unbinding to an event
+You can also unbind to an event when you no longer need to listen to it by using the `unbind` method.
+
+````javascript
+dispatcher.unbind('comments.new');
+````
+
 ### Channels
 More information on working with channels is available on the [Channel Wiki Page](https://github.com/DanKnox/websocket-rails/wiki/Working-with-Channels).
