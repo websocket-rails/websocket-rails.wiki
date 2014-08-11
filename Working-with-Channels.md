@@ -28,6 +28,9 @@ var channel = dispatcher.subscribe('channel_name');
 channel.bind('event_name', function(data) {
   console.log('channel event received: ' + data);
 });
+
+// unbind to a channel event
+channel.unbind('event_name');
 ```
 
 Review the [WebSocketRails client guide](https://github.com/DanKnox/websocket-rails/wiki/Using-the-JavaScript-Client) for more information on working with the dispatcher.
