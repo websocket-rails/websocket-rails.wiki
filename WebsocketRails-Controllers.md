@@ -80,7 +80,7 @@ dispatcher.trigger('awesomeness_approval', message, success, failure);
 ```
 
 ### Sending an Event to a Specific Client (User)
-You can send an event to a specific client using the `UserManager` which can be accessed by `WebsocketRails.users`.
+You can send an event to a specific client using the `UserManager` which can be accessed via `WebsocketRails.users`.
 
 ```ruby
 WebsocketRails.users[myUser.id].send_message('new_notification', {:message => 'you\'ve got an upvote '})
