@@ -79,6 +79,14 @@ var message = { awesomeness: 4 }
 dispatcher.trigger('awesomeness_approval', message, success, failure); 
 ```
 
+### Sending an Event to a Specific Client (User)
+You can send an event to a specific client using the `UserManager` which can be accessed by `WebsocketRails.users`.
+
+```ruby
+WebsocketRails.users[myUser.id].send_message('new_notification', {:message => 'you\'ve got an upvote '})
+```
+**Note:** you can use this method outside the websocket controller too.
+
 ### Broadcasting Events to all Clients
 
 You can trigger events on all connected clients at once using the `broadcast_message` method. It takes the same arguments as the `send_message`. If you wish to broadcast to a subset of connected clients, you can use [Channels](https://github.com/DanKnox/websocket-rails/wiki/Working-with-Channels).
