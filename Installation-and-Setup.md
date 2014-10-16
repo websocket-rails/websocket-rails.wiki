@@ -6,7 +6,7 @@ Getting started is quick and painless.
 
 3. Create a new [WebsocketRails Controller](WebsocketRails Controllers) and direct events to it using the [Event Router](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router).
 
-4. Remove the Rack::Lock middleware by adding the following line to your `environments/development.rb` file.
+4. Remove the Rack::Lock middleware by adding the following line to your `environments/development.rb` file. You can skip this step if you are using Rails 4.0+.
 
   ```ruby
   config.middleware.delete Rack::Lock
