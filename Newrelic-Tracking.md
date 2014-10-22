@@ -22,7 +22,7 @@ module NewRelic
 
           def process_action(*args)
             # skip instrumentation if we are in an ignored action
-            if _is_filtered?('do_not_trace')
+            if _is_filtered?(NewRelic::Agent::Instrumentation::ControllerInstrumentation::NR_DO_NOT_TRACE_KEY)
               NewRelic::Agent.disable_all_tracing do
                 return super
               end
