@@ -92,5 +92,5 @@ WebsocketRails[:some_dynamic_channel].filter_with(WebsocketController)
 
 And for dynamic catch all methods: 
 ```ruby
-WebsocketRails[:some_dynamic_channel].filter_with(WebsocketController, catch_all: :log_messages)
+WebsocketRails[:some_dynamic_channel].filter_with(WebsocketController, :log_messages)
 ```
