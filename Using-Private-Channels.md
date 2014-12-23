@@ -52,14 +52,11 @@ On the client side, you can use the `dispatcher.subscribe_private()`
 method to subscribe to a private channel.
 
 ```javascript
-var private_channel = dispatcher.subscribe_private('channel_name');
-
-private_channel.on_success = function(current_user) {
-  console.log( current_user.name + "Has joined the channel");
-}
-
-private_channel.on_failure = function(reason) {
+var private_channel = dispatcher.subscribe_private('channel_name', function() {
+  // success callback
+  console.log( current_user.name + "Has joined the channel" );
+}, function(reason) {
+  // failure callback
   console.log( "Authorization failed because " + reason.message );
-}
+});
 ```
-
