@@ -24,6 +24,9 @@ var dispatcher = new WebSocketRails('localhost:3000/websocket');
 // subscribe to the channel
 var channel = dispatcher.subscribe('channel_name');
 
+// You can also pass an object to the subscription event
+// var channel = dispatcher.subscribe({channel: 'channel_name', foo: 'bar'});
+
 // bind to a channel event
 channel.bind('event_name', function(data) {
   console.log('channel event received: ' + data);
@@ -46,3 +49,18 @@ channel.trigger('event_name', object_to_send);
 Channel events currently happen outside of the Event Router flow. They are meant for broadcasting events to a group of connected clients simultaneously. If you wish to handle events with actions on the server, trigger the event on the main dispatcher and specify which controller action should handle it using the Event Router.
 
 
+### Channel internal events
+By adding 
+````ruby
+WebsocketRails::EventMap.describe do
+...  
+  namespace :websocket_rails do 
+    subscribe :subscribe, to: WebsocketRailsController, with_method: :client_subscribed
+    subscribe :subscribe_private, to: WebsocketRailsController, with_method: :client_subscribed_to_private
+  end
+...
+end
+````
+to your events.rb configuration
+
+You can then use the object you passed in the `subscribe` function of the client side in the `client_subscribed` function.
