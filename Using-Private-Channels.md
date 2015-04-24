@@ -52,7 +52,7 @@ On the client side, you can use the `dispatcher.subscribe_private()`
 method to subscribe to a private channel.
 
 ```javascript
-var private_channel = dispatcher.subscribe_private('channel_name', function() {
+var private_channel = dispatcher.subscribe_private('channel_name', function(current_user) {
   // success callback
   console.log( current_user.name + "Has joined the channel" );
 }, function(reason) {
