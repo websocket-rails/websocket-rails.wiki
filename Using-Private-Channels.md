@@ -54,7 +54,7 @@ method to subscribe to a private channel.
 ```javascript
 var private_channel = dispatcher.subscribe_private('channel_name', function(current_user) {
   // success callback
-  console.log( current_user.name + "Has joined the channel" );
+  console.log( current_user.name + " has joined the channel" );
 }, function(reason) {
   // failure callback
   console.log( "Authorization failed because " + reason.message );
