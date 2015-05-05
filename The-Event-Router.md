@@ -42,13 +42,15 @@ dispatcher.trigger('comments.create', new_comment_object);
 
 ### Built In Events
 
-There are two built in events that are fired automatically by the dispatcher. The built in events are :client_connected and :client_disconnected. You can handle them however you like by subscribing to the appropriate event in your events.rb file.
+There are three built in events that are fired automatically by the dispatcher. The built in events are :client_connected, :connection_closed, and :client_disconnected. You can handle them however you like by subscribing to the appropriate event in your events.rb file.
 
 ```ruby
 # The :client_connected method is fired automatically when a new client connects
 subscribe :client_connected, :to => ChatController, :with_method => :client_connected
 # The :client_disconnected method is fired automatically when a client disconnects
 subscribe :client_disconnected, :to => ChatController, :with_method => :delete_user
+# The :connection_closed method is fired automatically when a client loses connection without sending a disconnect frame.
+subscribe :connection_closed, :to => ChatController, :with_method => :delete_user
 ```
 
 ### Subscribing Multiple Controllers to a Single Event
