@@ -1,4 +1,4 @@
-WebsocketRails can now be started as a standalone server to support non-eventmachine based web servers such as Phusion Passenger. The standalone server requires an active Redis server to enable publishing channel events to the WebSocket server from anywhere in your application.
+WebsocketRails can now be started as a standalone server to support non-eventmachine based web servers such as Phusion Passenger or Unicorn. The standalone server requires an active Redis server to enable publishing channel events to the WebSocket server from anywhere in your application.
 
 ## Enabling Standalone Server Mode
 
