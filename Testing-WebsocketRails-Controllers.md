@@ -1,4 +1,4 @@
-The `websocket-rails` ships with a few custom matchers and helper methodes to help testing your [WebsocketRails Controller](https://github.com/DanKnox/websocket-rails/wiki/WebsocketRails-Controllers) and your [Event Router](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router).
+The `websocket-rails` gem ships with a few custom matchers and helper methodes to help testing your [WebsocketRails Controller](https://github.com/DanKnox/websocket-rails/wiki/WebsocketRails-Controllers) and your [Event Router](https://github.com/DanKnox/websocket-rails/wiki/The-Event-Router).
 
 This means it is possible to simulate the receiving of a message from a client in order to test the behaviour of a WebsocketRails Controller.
 
