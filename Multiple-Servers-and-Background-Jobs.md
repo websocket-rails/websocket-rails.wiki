@@ -11,6 +11,7 @@ WebsocketRails.setup do |config|
   config.synchronize = true
 end
 ```
+This is a required configuration in order to have Sidekiq process jobs in a multi-threaded environment 
 
 By default, WebsocketRails will attempt to connect to Redis on localhost:6379. If you need to change this, you can set your redis host and port explicitly.
 
