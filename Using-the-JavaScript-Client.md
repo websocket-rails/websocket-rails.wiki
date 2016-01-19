@@ -28,6 +28,13 @@ dispatcher.on_open = function(data) {
 }
 ```
 
+Other standard WebSocket server events can be handled by binding to the events 'connection_closed' and 'connection_error'
+```javascript
+dispatcher.bind('connection_closed', function(data) {
+  console.log('connection is closed');
+});
+```
+
 ### Triggering an event on the server
 Events are triggered on the server using the `trigger` method. The trigger method takes the event name to trigger and an object that will be serialized as JSON and sent to the server with the event.
 
