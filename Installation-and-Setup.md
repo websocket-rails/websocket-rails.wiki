@@ -29,3 +29,11 @@ If you are using a **non-eventmachine** based production web server such as Phus
 
 If you are upgrading from an older version of the gem, check out the
 [Configuration Wiki](https://github.com/DanKnox/websocket-rails/wiki/Configuration) to see the new options available.
+
+### When you get error with socket connection
+
+[This pull request](https://github.com/websocket-rails/websocket-rails/pull/430) would help you.  
+Change gemfile as following
+```ruby
+gem 'websocket-rails', github: 'recurser/websocket-rails', branch: 'bugfix/388-latest-faye-websocket'
+```
